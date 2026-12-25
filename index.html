@@ -1,24 +1,93 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head><meta charset="utf-8"><link rel="icon" type="image/png" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>嘉義狂飆 · CHIAYI RUSH</title>
+<head><meta charset="utf-8"><link rel="icon" type="image/png" href="icon.png"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>嘉義狂飆 · CHIAYI RUSH</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#14252b;font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#fff}button{font:inherit;cursor:pointer}#world{position:absolute;inset:0;width:100%;height:100%;display:block}#hud{position:absolute;inset:0;pointer-events:none;display:none}#hud.on{display:block}.glass{background:rgba(17,25,24,.77);border:1px solid #ffffff25;backdrop-filter:blur(7px);box-shadow:0 8px 30px #0003}.brand{position:absolute;top:22px;left:24px;display:flex;align-items:center;gap:12px;text-shadow:0 2px 8px #000}.brand strong{font-size:22px;font-style:italic;letter-spacing:.08em}.brand small{display:block;color:#ffca87;font:700 10px Arial;letter-spacing:.2em;margin-top:4px}.logo{width:43px;height:43px;background:#da6739;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%);font-weight:900;letter-spacing:-2px;font-size:25px}.topbar{position:absolute;top:22px;right:24px;display:flex;gap:12px;align-items:flex-start}.stats{padding:13px 18px;border-radius:7px;text-align:right;color:#fff}.money{font-size:23px;font-weight:900;color:#d1ebae;font-variant-numeric:tabular-nums}.statline{font-size:12px;color:#d9d9d1;margin-top:5px;letter-spacing:.08em}.mini-btn{pointer-events:auto;border:1px solid #ffffff30;background:#111b1ccc;color:white;border-radius:7px;padding:12px;line-height:1;min-width:43px;min-height:43px}.mini-btn:hover{background:#e18a4e;color:#111}.map-wrap{position:absolute;left:24px;bottom:25px;width:192px;padding:10px;border-radius:12px}.map-wrap canvas{display:block;width:170px;height:170px;border-radius:6px;background:#31453d}.map-local{display:flex;justify-content:space-between;align-items:center;padding:8px 0 0;font-size:12px;font-weight:700}.map-local span:last-child{color:#b6d9c3;font-size:11px}.mission{position:absolute;top:89px;left:24px;padding:13px 17px;border-radius:8px;border-left:3px solid #f0ac5d;max-width:315px}.mission b{font-size:14px;color:#f9c382;letter-spacing:.03em}.mission p{font-size:14px;line-height:1.5;margin:6px 0 0}.controls{position:absolute;right:24px;bottom:25px;padding:12px 15px;border-radius:8px;display:grid;grid-template-columns:auto auto;column-gap:15px;row-gap:7px;font-size:12px;color:#e3e7e5}.key{display:inline-block;min-width:23px;padding:3px 5px;text-align:center;border:1px solid #ffffff55;border-bottom-width:2px;border-radius:4px;color:white;font-weight:bold;background:#ffffff12}.hint{position:absolute;left:50%;bottom:100px;transform:translateX(-50%);padding:10px 16px;border-radius:6px;font-size:15px;white-space:nowrap;display:none}.hint.show{display:block}.notification{position:absolute;left:50%;top:20%;transform:translateX(-50%);font-size:19px;font-weight:bold;text-shadow:0 2px 6px #000;opacity:0;transition:opacity .2s;text-align:center}.notification.show{opacity:1}.speed{position:absolute;left:50%;bottom:25px;transform:translateX(-50%);text-align:center;font-variant-numeric:tabular-nums;font-size:32px;font-style:italic;font-weight:800;display:none;text-shadow:0 2px 5px #000}.speed span{font-size:13px;font-style:normal;color:#e7d4ba}.speed.show{display:block}.crosshair{position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:#fff8;display:none}.crosshair.on{display:block}
-#menu{position:absolute;inset:0;display:flex;align-items:center;background:linear-gradient(90deg,#0f1d1ef5 0%,#0f1d1ecb 30%,#14252b55 64%,transparent 100%);padding:clamp(25px,7vw,100px);overflow:auto}#menu.hidden{display:none}.panel{max-width:570px;width:100%;padding:30px 0}.edition{color:#ffbb76;font:700 12px Arial;letter-spacing:.27em;display:flex;align-items:center;gap:10px}.edition:before{content:'';display:block;width:30px;height:3px;background:#f08f46}.panel h1{font-size:clamp(44px,7.1vw,104px);font-weight:1000;line-height:.99;letter-spacing:-.06em;margin:20px 0 4px;color:#fff6e7;text-shadow:0 6px 18px #0004}.panel h2{font-family:Arial,sans-serif;font-size:clamp(15px,3.1vw,33px);font-weight:900;font-style:italic;letter-spacing:.055em;margin:8px 0 20px;color:#f3a762}.panel p{color:#e4e7dc;font-size:16px;line-height:1.7;margin:0 0 26px;max-width:460px}.primary{border:0;color:#142320;background:#f4aa62;font-size:18px;font-weight:900;padding:16px 32px;border-radius:5px;box-shadow:0 5px 0 #a9532e;min-width:205px;transition:.15s}.primary:hover{background:#ffd193;transform:translateY(-2px)}.secondary{border:1px solid #ffffff55;color:#eee;background:#15201e55;font-weight:700;border-radius:5px;padding:15px 18px;margin-left:12px}.secondary:hover{background:#ffffff20}.shortkeys{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#d3d9ca;margin-top:30px;line-height:24px}.shortkeys .key{margin-right:5px}.bottomnote{font-size:11px;color:#bfc3b8;letter-spacing:.1em;margin-top:30px}.touch{display:none;pointer-events:auto;position:absolute;bottom:15px;left:15px;right:15px;justify-content:space-between;align-items:flex-end}.touch .pad{display:grid;gap:6px;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px)}.touch button{width:48px;height:48px;background:#14231dbb;color:white;border:1px solid #fff6;border-radius:9px;font-weight:900;touch-action:none;user-select:none}.touch .actions{display:flex;gap:8px}.touch .act{width:64px;height:60px}@media(pointer:coarse){.touch{display:flex}.controls{display:none}.map-wrap{bottom:136px;width:136px}.map-wrap canvas{width:114px;height:114px}.hint{bottom:150px}.speed{bottom:120px}}@media(max-width:600px){.brand{top:12px;left:12px}.mission{top:72px;left:12px;max-width:220px}.topbar{top:12px;right:12px;gap:5px}.topbar .stats{padding:8px 10px}.money{font-size:17px}.mini-btn{padding:8px;min-width:34px;min-height:34px}.brand strong{font-size:17px}.logo{width:34px;height:34px;font-size:19px}.panel p{font-size:14px}.secondary{margin:16px 0 0}.controls{display:none}}
+#menu{position:absolute;inset:0;display:flex;align-items:center;background:linear-gradient(90deg,#0f1d1ef5 0%,#0f1d1ecb 30%,#14252b55 64%,transparent 100%);padding:clamp(25px,7vw,100px);overflow:auto}#menu.hidden{display:none}.panel{max-width:570px;width:100%;padding:30px 0}.edition{color:#ffbb76;font:700 12px Arial;letter-spacing:.27em;display:flex;align-items:center;gap:10px}.edition:before{content:'';display:block;width:30px;height:3px;background:#f08f46}.panel h1{font-size:clamp(44px,7.1vw,104px);font-weight:1000;line-height:.99;letter-spacing:-.06em;margin:20px 0 4px;color:#fff6e7;text-shadow:0 6px 18px #0004}.panel h2{font-family:Arial,sans-serif;font-size:clamp(15px,3.1vw,33px);font-weight:900;font-style:italic;letter-spacing:.055em;margin:8px 0 20px;color:#f3a762}.panel p{color:#e4e7dc;font-size:16px;line-height:1.7;margin:0 0 26px;max-width:460px}.primary{border:0;color:#142320;background:#f4aa62;font-size:18px;font-weight:900;padding:16px 32px;border-radius:5px;box-shadow:0 5px 0 #a9532e;min-width:205px;transition:.15s}.primary:hover{background:#ffd193;transform:translateY(-2px)}.secondary{border:1px solid #ffffff55;color:#eee;background:#15201e55;font-weight:700;border-radius:5px;padding:15px 18px;margin-left:12px}.secondary:hover{background:#ffffff20}.shortkeys{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#d3d9ca;margin-top:30px;line-height:24px}.shortkeys .key{margin-right:5px}.bottomnote{font-size:11px;color:#bfc3b8;letter-spacing:.1em;margin-top:30px}.touch{display:none;pointer-events:auto;position:absolute;bottom:15px;left:15px;right:15px;justify-content:space-between;align-items:flex-end}.touch .pad{display:grid;gap:6px;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px)}.touch button{width:48px;height:48px;background:#14231dbb;color:white;border:1px solid #fff6;border-radius:9px;font-weight:900;touch-action:none;user-select:none}.touch .actions{display:flex;gap:8px}.touch .act{width:64px;height:60px}@media(max-width:600px){.brand{top:12px;left:12px}.mission{top:72px;left:12px;max-width:220px}.topbar{top:12px;right:12px;gap:5px}.topbar .stats{padding:8px 10px}.money{font-size:17px}.mini-btn{padding:8px;min-width:34px;min-height:34px}.brand strong{font-size:17px}.logo{width:34px;height:34px;font-size:19px}.panel p{font-size:14px}.secondary{margin:16px 0 0}.controls{display:none}}
 .touch .actions{flex-wrap:wrap;justify-content:flex-end;max-width:45vw}.touch .act{width:52px;height:48px}.mission p{font-size:14px}.mission b{line-height:1.4}
+.wanted{font-size:20px;letter-spacing:3px;color:#76817e;margin-top:7px;white-space:nowrap}.wanted.active{color:#ffd05a;text-shadow:0 0 8px #f38b38}.heat{font-size:11px;color:#ffc8a4;margin-top:3px}.loadout{font-size:12px;color:#e7d9ff;margin-top:7px}.dialogue{position:absolute;bottom:26%;left:50%;transform:translateX(-50%);max-width:88%;background:#111c20e8;border:1px solid #ffffff60;border-radius:8px;padding:10px 20px;font-weight:bold;font-size:21px;display:none;text-align:center}.dialogue.show{display:block}.dialogue small{display:block;font-size:11px;color:#eeb577;margin-bottom:4px}.map-legend{color:#ddd;font-size:10px;margin-top:4px}.map-legend b{color:#d4a1ff}.map-legend i{color:#ff6475;font-style:normal}@media(max-width:600px){.wanted{font-size:15px;letter-spacing:1px}.loadout,.heat{font-size:10px}.dialogue{font-size:16px}}
+
+/* Device-aware gamepad — visible only on touch-first phones and tablets. */
+.touch{display:none;pointer-events:none;bottom:max(16px,env(safe-area-inset-bottom));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right))}
+.mobile-controls .touch{display:flex}
+.mobile-controls .controls,.mobile-controls .shortkeys{display:none}
+.mobile-help{display:none}
+.mobile-controls .mobile-help{display:block;color:#e4e7dc;font-size:13px;line-height:1.6;margin-top:20px}
+.mobile-controls #world{touch-action:none}
+.mobile-controls .map-wrap{bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--joy-size) + 14px);width:124px;padding:7px}
+.mobile-controls .map-wrap canvas{width:108px;height:108px}
+.mobile-controls .map-local{padding-top:5px;font-size:11px}
+.mobile-controls .map-legend{font-size:9px}
+.mobile-controls .hint{bottom:calc(var(--joy-size) + 45px);font-size:13px}
+.mobile-controls .speed{bottom:calc(var(--joy-size) + 14px);font-size:23px}
+.mobile-controls .dialogue{bottom:calc(var(--joy-size) + 95px);font-size:17px}
+.mobile-controls{--joy-size:clamp(112px,23vw,152px)}
+.joystick{width:var(--joy-size,140px);height:var(--joy-size,140px);border-radius:50%;position:relative;flex:none;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(circle,#263c42a8 0 29%,#23343c91 30% 63%,#222f3bba 64%);border:2px solid #f6f5e780;box-shadow:0 4px 20px #0006,inset 0 0 0 9px #ffffff0e}
+.joystick::before,.joystick::after{content:'';position:absolute;background:#ffffff24;pointer-events:none}
+.joystick::before{width:2px;height:84%;top:8%;left:calc(50% - 1px)}
+.joystick::after{height:2px;width:84%;left:8%;top:calc(50% - 1px)}
+.stick{position:absolute;z-index:1;width:43%;height:43%;top:28.5%;left:28.5%;border:2px solid #ffffffa8;border-radius:50%;background:linear-gradient(145deg,#d1e4dcaa,#6c919ba8);box-shadow:0 4px 12px #0007;pointer-events:none;transform:translate(0,0)}
+.joystick.active .stick{background:linear-gradient(145deg,#f7c991d9,#d18b4ccc)}
+.touch .actions{pointer-events:auto;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(48px,1fr));grid-auto-rows:54px;gap:7px;align-items:center}
+.touch .act{width:100%;min-width:48px;height:54px;padding:4px 6px;border-radius:12px;line-height:1.15;font-size:12px;touch-action:none; -webkit-tap-highlight-color:transparent;box-shadow:0 3px 9px #0004}
+.touch .act.attack{background:#b75036cc;border-color:#ffc4a0a0}
+.touch .act:active{background:#e1a05e;color:#142320}
+.mobile-controls .topbar{gap:5px}
+@media (orientation:landscape) and (max-height:500px){
+ .mobile-controls{--joy-size:110px}
+ .mobile-controls .map-wrap{bottom:130px;width:99px;padding:6px}
+ .mobile-controls .map-wrap canvas{width:85px;height:85px}
+ .mobile-controls .map-local,.mobile-controls .map-legend{display:none}
+ .mobile-controls .mission{top:65px;max-width:235px;padding:6px 10px}
+ .mobile-controls .mission p{font-size:11px;margin-top:2px}
+ .mobile-controls .mission b{font-size:12px}
+ .mobile-controls #missionDistance{font-size:10px!important;margin-top:3px!important}
+ .mobile-controls .brand{top:10px}
+ .mobile-controls .topbar{top:10px}
+ .mobile-controls .touch .actions{grid-auto-rows:48px}
+ .mobile-controls .touch .act{height:48px}
+ .mobile-controls .dialogue{bottom:145px}
+ .mobile-controls .hint{bottom:130px}
+}
+@media (max-width:400px) and (orientation:portrait){
+ .mobile-controls .touch .actions{grid-template-columns:repeat(3,48px);grid-auto-rows:48px;gap:5px}
+ .mobile-controls .touch .act{width:48px;height:48px;font-size:11px}
+ .mobile-controls .mission{max-width:51%;padding:9px}
+ .mobile-controls .mission p{font-size:12px}
+}
 </style></head>
 <body>
 <canvas id="world"></canvas>
 <div id="hud"><div class="brand"><div class="logo">CY</div><div><strong>嘉義狂飆</strong><small>CHIAYI RUSH</small></div></div>
-<div class="topbar"><div class="stats glass"><div class="money" id="cash">NT$ 0</div><div class="statline" id="clock">週五　16:20</div></div><button class="mini-btn" id="weather" title="切換日夜">☀</button><button class="mini-btn" id="pause" title="暫停選單">Ⅱ</button></div>
+<div class="topbar"><div class="stats glass"><div class="money" id="cash">NT$ 0</div><div class="statline" id="clock">週五　16:20</div><div id="wanted" class="wanted">☆☆☆☆☆</div><div class="heat" id="heat">未被通緝</div><div class="loadout" id="loadout">拳頭</div></div><button class="mini-btn" id="weather" title="切換日夜">☀</button><button class="mini-btn" id="pause" title="暫停選單">Ⅱ</button></div>
 <div class="mission glass"><b id="missionHead">第一章 · 一份不尋常的外送</b><p id="missionText">阿榮：來一趟店裡，有件事想拜託你。</p><div id="missionDistance" style="font-size:12px;color:#ffd69b;margin-top:8px"></div></div>
-<div class="map-wrap glass"><canvas id="map" width="340" height="340"></canvas><div class="map-local"><span id="street">文化街區</span><span>▲ 北</span></div></div>
-<div class="controls glass"><span><span class="key">W A S D</span></span><span>移動 / 駕駛</span><span><span class="key">滑鼠</span></span><span>旋轉視角</span><span><span class="key">E</span></span><span>上車 / 下車</span><span><span class="key">F</span></span><span>揮拳</span><span><span class="key">Shift</span></span><span>奔跑</span><span><span class="key">Space</span></span><span>跳躍 / 煞車</span><span><span class="key">V</span> <span class="key">N</span> <span class="key">R</span></span><span>視角 / 日夜 / 重置</span></div>
-<div class="hint glass" id="hint"></div><div class="notification" id="note"></div><div class="speed" id="speed">0 <span>KM/H</span></div><div class="crosshair" id="crosshair"></div>
-<div class="touch"><div class="pad"><span></span><button data-key="w">↑</button><span></span><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="actions"><button class="act" data-act="e">上/下車</button><button class="act" data-key="shift">奔跑</button><button class="act" data-act=" ">跳躍/煞車</button><button class="act" data-act="f">揮拳</button></div></div></div>
-<div id="menu"><div class="panel"><div class="edition">OPEN WORLD · TAIWAN</div><h1>嘉義狂飆</h1><h2>CHIAYI RUSH</h2><p>穿梭在台灣老城的街道，探索騎樓、巷弄與屋頂水塔。步行、駕車或騎機車穿梭老城，從一份火雞肉飯外送揭開街頭故事。</p><button class="primary" id="start">開始遊戲</button><button class="secondary" id="full">全螢幕</button><div class="shortkeys"><span><span class="key">WASD</span>移動</span><span><span class="key">E</span>開車／騎機車</span><span><span class="key">F</span>揮拳</span><span><span class="key">滑鼠</span>視角</span><span><span class="key">ESC</span>選單</span></div><div class="bottomnote">原創 3D 城市 · 受嘉義在地街景啟發</div></div></div>
+<div class="map-wrap glass"><canvas id="map" width="340" height="340"></canvas><div class="map-local"><span id="street">文化街區</span><span>▲ 北</span></div><div class="map-legend"><b>◆ 槍械道具</b> · <i>● 警察</i></div></div>
+<div class="controls glass"><span><span class="key">W A S D</span></span><span>移動 / 駕駛</span><span><span class="key">滑鼠</span></span><span>旋轉視角</span><span><span class="key">E</span></span><span>上車 / 下車</span><span><span class="key">F</span></span><span>攻擊</span><span><span class="key">1 / 2</span></span><span>拳頭 / 手槍</span><span><span class="key">Shift</span></span><span>奔跑</span><span><span class="key">Space</span></span><span>跳躍 / 煞車</span><span><span class="key">V</span> <span class="key">N</span> <span class="key">R</span></span><span>視角 / 日夜 / 重置</span></div>
+<div class="hint glass" id="hint"></div><div class="notification" id="note"></div><div class="dialogue" id="dialogue"><small>路人</small><span id="line"></span></div><div class="speed" id="speed">0 <span>KM/H</span></div><div class="crosshair" id="crosshair"></div>
+<div class="touch"><div id="joystick" class="joystick" aria-label="移動與駕駛搖桿"><div id="stick" class="stick"></div></div><div class="actions"><button class="act" data-act="e">上/下車</button><button class="act" data-key="shift">奔跑</button><button class="act attack" data-act="f">攻擊</button><button class="act" data-hold=" ">跳躍 / 煞車</button><button class="act" data-act="g">換道具</button><button class="act" data-act="v">切換視角</button></div></div></div>
+<div id="menu"><div class="panel"><div class="edition">OPEN WORLD · TAIWAN</div><h1>嘉義狂飆</h1><h2>CHIAYI RUSH</h2><p>穿梭在台灣老城的街道，探索騎樓、巷弄與屋頂水塔。步行、駕車或騎機車穿梭老城，從一份火雞肉飯外送揭開街頭故事。小心：攻擊路人會引來警察追捕。</p><button class="primary" id="start">開始遊戲</button><button class="secondary" id="full">全螢幕</button><div class="shortkeys"><span><span class="key">WASD</span>移動</span><span><span class="key">E</span>開車／騎機車</span><span><span class="key">F</span>攻擊　<span class="key">1 / 2</span>切換道具</span><span><span class="key">滑鼠</span>視角</span><span><span class="key">ESC</span>選單</span></div><div class="mobile-help">左側搖桿：移動與駕駛　·　滑動畫面：轉動視角<br>右側按鈕：上車、攻擊、切換道具及煞車</div><div class="bottomnote">原創 3D 城市 · 受嘉義在地街景啟發</div></div></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('world');
+function detectMobile(nav=typeof navigator!=='undefined'?navigator:{},query=matchMedia){
+ const ua=nav.userAgent||'',touch=nav.maxTouchPoints||0;
+ // iPadOS sometimes advertises a desktop Mac UA even though it is a tablet.
+ if(/Android|iPhone|iPad|iPod|Mobile|Tablet|Silk|Kindle/i.test(ua))return true;
+ if(touch>1&&(/Mac/i.test(nav.platform||'')||/Macintosh/.test(ua)))return true;
+ // Keep desktop computers and touchscreen laptops on keyboard UI.
+ if(/Windows NT|X11|CrOS|Macintosh/i.test(ua))return false;
+ return touch>0&&query('(pointer: coarse)').matches&&query('(hover: none)').matches&&!query('(any-pointer: fine)').matches;
+}
+const mobile=detectMobile();
+if(document.documentElement)document.documentElement.classList.toggle('mobile-controls',mobile);
+const joy={x:0,y:0,id:null},joyPad=$('joystick'),joyStick=$('stick');
+function setJoy(x,y){joy.x=x;joy.y=y;const rad=(joyPad.clientWidth||140)*.29;if(joyStick.style)joyStick.style.transform='translate('+x*rad+'px,'+y*rad+'px)'}
+function resetJoy(){joy.id=null;setJoy(0,0);joyPad.classList.remove('active')}
+function trackJoy(e){const b=joyPad.getBoundingClientRect();let x=(e.clientX-b.left-b.width/2)/(b.width*.29),y=(e.clientY-b.top-b.height/2)/(b.height*.29),m=Math.hypot(x,y);if(m>1){x/=m;y/=m}if(m<.12){x=0;y=0}setJoy(x,y)}
+joyPad.addEventListener('pointerdown',e=>{if(!mobile||joy.id!==null)return;e.preventDefault();e.stopPropagation();joy.id=e.pointerId;joyPad.setPointerCapture?.(e.pointerId);joyPad.classList.add('active');trackJoy(e)});
+joyPad.addEventListener('pointermove',e=>{if(e.pointerId===joy.id){e.preventDefault();trackJoy(e)}});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])joyPad.addEventListener(event,e=>{if(e.pointerId===joy.id)resetJoy()});
+
 let gl=canvas.getContext('webgl',{antialias:true,alpha:false,powerPreference:'high-performance'});
 const soft=!gl,ctx=soft?canvas.getContext('2d',{alpha:false}):null;
 if(soft){gl=new Proxy({}, {get:(o,k)=>k==='getShaderParameter'||k==='getProgramParameter'?()=>true:k==='getAttribLocation'?()=>0:k.toUpperCase()===k?0:()=>({})})}
@@ -162,7 +231,36 @@ const punchArm=new Mesh();punchArm.box(0,0,.16,.15,.17,.31,white,'#355d65');punc
 const seatedLegs=new Mesh();for(let side of [-1,1]){seatedLegs.box(side*.20,.69,.07,.17,.2,.49,white,'#3d4542');seatedLegs.box(side*.22,.46,.28,.16,.41,.17,white,'#3d4542');seatedLegs.box(side*.22,.28,.34,.18,.12,.30,white,'#303a39')}seatedLegs.upload();
 const seatedArms=new Mesh();for(let side of [-1,1]){seatedArms.box(side*.30,1.38,.16,.15,.19,.39,white,'#355d65');seatedArms.box(side*.30,1.29,.43,.13,.14,.36,white,'#bd946e')}seatedArms.upload();
 function makeHuman(shirt='#365d70',pants='#343f43',skin='#b98b69'){let body=new Mesh(),leg=new Mesh(),arm=new Mesh();body.box(0,1.13,0,.48,.62,.27,white,shirt);body.box(0,1.44,0,.16,.12,.15,white,skin);body.ellipsoid(0,1.67,0,.145,.204,.133,white,skin);body.ellipsoid(0,1.76,-.028,.15,.148,.136,white,'#2f2925');body.box(0,1.69,.123,.19,.045,.018,white,'#9e775c');body.box(0,.79,0,.39,.16,.26,white,pants);body.box(0,1.12,-.15,.32,.35,.035,white,'#364340');leg.box(0,-.21,0,.173,.46,.19,white,pants);leg.box(0,-.46,.05,.18,.13,.29,white,'#303a39');arm.box(0,-.18,0,.16,.29,.17,white,shirt);arm.box(0,-.42,.01,.125,.24,.13,white,skin);return{body:body.upload(),leg:leg.upload(),arm:arm.upload()}}
-const playerModel=makeHuman('#355d65','#3d4542','#bd946e'),peopleModels=[makeHuman('#c36b4e','#444a49','#bf9375'),makeHuman('#bcb594','#53574c','#c99b79'),makeHuman('#426e54','#424852','#ae8060'),makeHuman('#a7b9ba','#3a444b','#d2a47e')];
+function makeHero(){
+ let body=new Mesh(),leg=new Mesh(),arm=new Mesh(),skin='#bd946e',jacket='#355d65',denim='#344653';
+ // layered clothing and a sculpted head
+ body.ellipsoid(0,1.13,0,.255,.34,.16,white,jacket);body.ellipsoid(0,1.34,0,.285,.125,.15,white,jacket);
+ body.box(0,.87,0,.41,.14,.28,white,denim);body.box(0,.91,0,.42,.055,.29,white,'#263331');
+ body.box(0,1.17,.159,.024,.40,.018,white,'#9da8a1');body.box(0,1.17,-.16,.026,.36,.018,white,'#1c3b40');
+ for(let a of [-1,1]){body.box(a*.104,1.10,.154,.127,.115,.023,white,'#28464d');body.box(a*.104,1.17,.17,.126,.027,.014,white,'#8aacae');body.ellipsoid(a*.176,1.36,-.025,.10,.074,.12,white,'#416e75')}
+ body.ellipsoid(0,1.40,-.105,.145,.092,.094,white,'#28454a');
+ body.cyl(0,1.47,0,.085,.17,white,skin,14);body.ellipsoid(0,1.62,.018,.132,.134,.127,white,skin);body.ellipsoid(0,1.71,0,.149,.154,.133,white,skin);
+ body.ellipsoid(0,1.815,-.026,.153,.085,.138,white,'#282523');
+ body.ellipsoid(0,1.74,-.092,.146,.123,.077,white,'#282523');
+ for(let a of [-1,1]){
+ body.ellipsoid(a*.143,1.68,.004,.032,.061,.036,white,skin);
+ body.ellipsoid(a*.145,1.75,-.022,.022,.062,.067,white,'#292624');
+ body.ellipsoid(a*.058,1.72,.122,.036,.015,.014,white,'#eae2cf');
+ body.ellipsoid(a*.058,1.719,.134,.012,.012,.005,white,'#282524');
+ body.box(a*.058,1.746,.122,.068,.013,.018,white,'#3a2b23');
+ body.ellipsoid(a*.073,1.64,.096,.067,.053,.04,white,skin)}
+ body.ellipsoid(0,1.673,.138,.027,.043,.035,white,'#c69a75');body.box(0,1.615,.12,.062,.012,.015,white,'#845b4e');
+ for(let i=0;i<5;i++)body.ellipsoid(-.095+i*.043,1.837,.046,.035,.037,.085,white,i%2?'#382f28':'#302821');
+ leg.ellipsoid(0,-.135,0,.102,.19,.115,white,denim);leg.ellipsoid(0,-.33,0,.088,.17,.093,white,denim);leg.box(0,-.19,.098,.1,.106,.015,white,'#495e69');leg.box(0,-.46,.055,.18,.116,.27,white,'#e2d7c2');leg.box(0,-.509,.055,.185,.035,.276,white,'#535c59');leg.ellipsoid(0,-.425,.087,.09,.047,.137,white,'#77867f');
+ arm.ellipsoid(0,-.07,0,.105,.12,.11,white,jacket);arm.ellipsoid(0,-.205,0,.085,.16,.085,white,jacket);arm.ellipsoid(0,-.375,.01,.065,.117,.065,white,skin);arm.box(0,-.32,0,.143,.055,.145,white,'#28454a');arm.ellipsoid(0,-.47,.013,.073,.087,.061,white,skin);
+ return {body:body.upload(),leg:leg.upload(),arm:arm.upload()}
+}
+const playerModel=makeHero(),peopleModels=[makeHuman('#c36b4e','#444a49','#bf9375'),makeHuman('#bcb594','#53574c','#c99b79'),makeHuman('#426e54','#424852','#ae8060'),makeHuman('#a7b9ba','#3a444b','#d2a47e')];
+const officerModel=makeHuman('#25446b','#222e42','#bf9375');
+// Fictional uniform cap and abstract equipment, independent of any real agency.
+const cap=new Mesh();cap.cyl(0,1.84,0,.16,.075,white,'#253b57',12);cap.box(0,1.812,.12,.26,.025,.16,white,'#233147');cap.box(0,1.845,.151,.055,.035,.012,white,'#e2cf91');cap.upload();
+const prop=new Mesh();prop.box(0,0,.12,.10,.10,.36,white,'#424855');prop.box(0,-.09,.025,.09,.17,.11,white,'#252c38');prop.box(0,.019,.265,.105,.09,.06,white,'#926eaa');prop.upload();
+const pickupRing=new Mesh();for(let i=0;i<24;i++){let a=i*TAU/24,b=(i+1)*TAU/24;pickupRing.quad([Math.cos(a)*.9,0,Math.sin(a)*.9],[Math.cos(b)*.9,0,Math.sin(b)*.9],[Math.cos(b)*.72,0,Math.sin(b)*.72],[Math.cos(a)*.72,0,Math.sin(a)*.72],[0,1,0],white,'#c899ff')}pickupRing.upload();
 const personShadow=new Mesh(),carShadow=new Mesh();for(let i=0;i<18;i++){let a=i*TAU/18,b=(i+1)*TAU/18;personShadow.tri([0,0,0],[Math.cos(a)*.37,0,Math.sin(a)*.4],[Math.cos(b)*.37,0,Math.sin(b)*.4],[0,1,0],white,'#454942');carShadow.tri([0,0,0],[Math.cos(a)*1.06,0,Math.sin(a)*1.95],[Math.cos(b)*1.06,0,Math.sin(b)*1.95],[0,1,0],white,'#40443f')}personShadow.upload();carShadow.upload();
 const markMesh=new Mesh();for(let i=0;i<32;i++){let a=i*TAU/32,b=(i+1)*TAU/32;markMesh.quad([Math.cos(a)*1.28,0,Math.sin(a)*1.28],[Math.cos(b)*1.28,0,Math.sin(b)*1.28],[Math.cos(b)*1.02,0,Math.sin(b)*1.02],[Math.cos(a)*1.02,0,Math.sin(a)*1.02],[0,1,0],white,'#ffb04b')}markMesh.upload();
 const diamond=new Mesh();for(let i=0;i<4;i++){let a=i*TAU/4,b=(i+1)*TAU/4,p=[Math.cos(a)*.35,0,Math.sin(a)*.35],q=[Math.cos(b)*.35,0,Math.sin(b)*.35];diamond.tri(p,q,[0,.53,0],[Math.cos(a),.8,Math.sin(a)],white,'#ffb23b');diamond.tri(q,p,[0,-.53,0],[Math.cos(a),-.8,Math.sin(a)],white,'#f69a23')}diamond.upload();
@@ -189,6 +287,57 @@ const chapters=[
 ];
 let missionTargets=[{x:7.65,z:26},{x:-40.35,z:18},{x:22,z:-7.65},{x:40.35,z:-23}],storyStage=0,attackTimer=0,hitFx=null;
 let target=chapters[0];
+let wanted=0,heatTime=0,arrestTime=0,officers=[],reactionIndex=0,dialogTime=0,weapon=false,ammo=0,equipped=1,flash=0;
+const pickups=[{x:7.65,z:3},{x:-40.35,z:32},{x:40.35,z:65}].map(p=>({...p,cool:0}));
+function hudStatus(){
+ $('wanted').textContent='★'.repeat(wanted)+'☆'.repeat(5-wanted);$('wanted').classList.toggle('active',wanted>0);
+ $('heat').textContent=wanted?(arrestTime>0?'被捕警告 '+Math.round(arrestTime/1.6*100)+'%':heatTime>0?'警察追捕中':'脫離追捕中'):'未被通緝';
+ $('loadout').textContent=equipped===2?'手槍 · '+ammo+' 發':weapon?'拳頭 · 2 切換手槍':'拳頭';
+}
+function spawnOfficer(){
+ let a=player.x,b=player.z;
+ for(let r of [15,20,11,26])for(let j=0;j<12;j++){
+ let t=(j+officers.length*.71)*TAU/12,x=a+Math.sin(t)*r,z=b+Math.cos(t)*r;
+ if(!blocked(x,z,.4)&&!officers.some(p=>Math.hypot(p.x-x,p.z-z)<4)){officers.push({x,z,yaw:0,phase:0});return}
+ }
+}
+function reportCrime(level=1){wanted=Math.min(5,wanted+level);heatTime=16;while(officers.length<wanted+1){let n=officers.length;spawnOfficer();if(officers.length===n)break}hudStatus()}
+function speakPed(){
+ let line=['夭壽ㄛ','救命','靠'][reactionIndex++%3];$('line').textContent=line;$('dialogue').classList.add('show');dialogTime=2.8;
+ try{if(window.speechSynthesis&&typeof SpeechSynthesisUtterance!=='undefined'){let u=new SpeechSynthesisUtterance(line);u.lang='zh-TW';u.rate=1.1;let v=window.speechSynthesis.getVoices().find(v=>v.lang==='zh-TW');if(v)u.voice=v;window.speechSynthesis.cancel();window.speechSynthesis.speak(u)}}catch(e){}
+}
+function reactPed(p){let dx=p.x-player.x,dz=p.z-player.z,dist=Math.hypot(dx,dz)||1;p.fleeYaw=Math.atan2(dx,dz);p.flee=6;p.stagger=.48;movePos(p,dx/dist*.42,dz/dist*.42,.24);hitFx={x:p.x,z:p.z,t:.4};speakPed()}
+function clearWanted(){wanted=0;heatTime=0;arrestTime=0;officers=[];hudStatus()}
+function updateCrime(dt){
+ if(dialogTime>0){dialogTime-=dt;if(dialogTime<=0)$('dialogue').classList.remove('show')}
+ flash=Math.max(0,flash-dt);
+ for(let p of pickups){p.cool=Math.max(0,p.cool-dt);if(!driving&&p.cool<=0&&Math.hypot(player.x-p.x,player.z-p.z)<1.7){weapon=true;ammo=Math.min(36,ammo+12);equipped=2;p.cool=45;say('取得手槍道具 +12 發');hudStatus()}}
+ if(!wanted)return;let nearest=Infinity;heatTime=Math.max(0,heatTime-dt);
+ for(let p of officers){
+ let dx=player.x-p.x,dz=player.z-p.z,d=Math.hypot(dx,dz);nearest=Math.min(nearest,d);if(d<.7)continue;
+ let a=Math.atan2(dx,dz),speed=4.0+wanted*.22,bx=p.x,bz=p.z;
+ // Choose a clear path around nearby walls.
+ for(let turn of [0,.55,-.55,1.05,-1.05,1.6,-1.6,2.2,-2.2,PI]){
+ let yaw=a+turn,x=p.x+Math.sin(yaw)*speed*dt,z=p.z+Math.cos(yaw)*speed*dt;
+ if(!blocked(x,z,.3)&&!blocked(p.x+Math.sin(yaw)*.65,p.z+Math.cos(yaw)*.65,.3)){p.x=x;p.z=z;p.yaw=yaw;p.phase+=dt*12;break}
+ }
+ }
+ if(nearest<1.8&&(!driving||Math.abs(driving.v)<2.5))arrestTime+=dt;else arrestTime=Math.max(0,arrestTime-dt*2);
+ if(arrestTime>=1.6){let fine=Math.min(cash,wanted*100);earn(-fine);clearWanted();reset();say('被捕！扣除 NT$'+fine+'，返回起點');return}
+ if(heatTime<=0&&nearest>17){clearWanted();say('成功甩掉警察，解除通緝！');return}
+ if(nearest>55&&heatTime>0&&officers.length<6)spawnOfficer();
+ hudStatus()
+}
+function selectWeapon(k){if(k===2&&!weapon){say('尚未取得手槍，請前往紫色標記');return}equipped=k;hudStatus()}
+function attack(){
+ if(equipped===1){punch();return}
+ if(!running||driving||attackTimer>0)return;
+ if(ammo<=0){say('道具彈藥用完，前往紫色拾取點補充');return}
+ ammo--;attackTimer=.34;flash=.12;let fx=Math.sin(player.yaw),fz=Math.cos(player.yaw),best=null,min=10;
+ for(let p of peds){let dx=p.x-player.x,dz=p.z-player.z,d=Math.hypot(dx,dz);if(d<min&&d>.01&&(dx*fx+dz*fz)/d>.94){let clear=true;for(let i=1;i<8;i++)if(blocked(player.x+dx*i/8,player.z+dz*i/8,.01)){clear=false;break}if(clear){best=p;min=d}}}
+ if(best)reactPed(best);reportCrime(wanted?1:2);hudStatus();
+}
+
 function missionUI(title,text){$('missionHead').textContent=title;$('missionText').textContent=text}
 function earn(n){cash+=n;$('cash').textContent='NT$ '+cash.toLocaleString('en-US')}
 function missionUpdate(){
@@ -208,7 +357,7 @@ function punch(){
  attackTimer=.47;let best=null,min=1.85;
  let yaw=player.yaw,fx=Math.sin(yaw),fz=Math.cos(yaw);
  for(let p of peds){let dx=p.x-player.x,dz=p.z-player.z,d=Math.hypot(dx,dz);if(d<min&&d>.001&&(dx*fx+dz*fz)/d>-.1){best=p;min=d}}
- if(best){let dx=best.x-player.x,dz=best.z-player.z,dist=Math.hypot(dx,dz)||1;best.fleeYaw=Math.atan2(dx,dz);best.flee=5.5;best.stagger=.58;movePos(best,dx/dist*.52,dz/dist*.52,.24);hitFx={x:best.x,z:best.z,t:.4};say('路人受到驚嚇，跑開了！')}
+ if(best){reactPed(best);reportCrime();say('警察接獲通報！')}
 }
 function nearestRoad(v){return roads.reduce((a,b)=>Math.abs(v-b)<Math.abs(v-a)?b:a)}
 function ground(x,z){return Math.abs(nearestRoad(x)-x)<7.1||Math.abs(nearestRoad(z)-z)<7.1?0:.11}
@@ -217,17 +366,20 @@ function movePos(o,dx,dz,r){if(!blocked(o.x+dx,o.z,r))o.x+=dx;if(!blocked(o.x,o.
 function nearCar(){let c=null,min=3.3;for(let a of cars){let d=Math.hypot(player.x-a.x,player.z-a.z);if(d<min){c=a;min=d}}return c}
 function say(t){$('note').textContent=t;$('note').classList.add('show');notetime=3.2}
 function use(){if(!running)return;if(driving){if(Math.abs(driving.v)>1.8){say('請先停車');return}let dis=driving.type==='bike'?1.0:1.8;let dx=Math.cos(driving.yaw)*dis,dz=-Math.sin(driving.yaw)*dis;let x=driving.x+dx,z=driving.z+dz;if(blocked(x,z)){x=driving.x-dx;z=driving.z-dz}if(blocked(x,z)){say('這裡無法下車');return}player.x=x;player.z=z;player.yaw=driving.yaw;driving.v=0;driving=null;say('已下車');return}let car=nearCar();if(car){driving=car;car.ai=false;car.v=0;cameraYaw=car.yaw;player.yaw=car.yaw;say(car.type==='bike'?'已騎上機車':'已上車')}}
-function reset(){if(driving){driving.v=0;driving=null}player.x=-2.4;player.z=16.1;player.y=0;player.yaw=PI;cameraYaw=PI;camPos=null;player.velY=0;say('已回到起點')}
-const keys={};function keyAction(k){if(k==='e')use();if(k==='f')punch();if(k==='v'){cameraMode=(cameraMode+1)%3;camPos=null}if(k==='n'){nightTarget=1-nightTarget;$('weather').textContent=nightTarget?'☾':'☀'}if(k==='r')reset();if(k===' '&&!driving&&player.y<=.005)player.velY=5.1}
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['w','a','s','d',' ','arrowup','arrowdown','arrowleft','arrowright','shift','e','f','n','v','r'].includes(k))e.preventDefault();if(k==='escape'&&running){pause();return}if(!keys[k]&&running)keyAction(k);keys[k]=true});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-window.addEventListener('blur',()=>{Object.keys(keys).forEach(k=>keys[k]=false)});
-function pause(){running=false;document.exitPointerLock?.();$('menu').classList.remove('hidden');$('hud').classList.remove('on');$('start').textContent=started?'繼續遊戲':'開始遊戲'}
-function start(){running=true;started=true;$('menu').classList.add('hidden');$('hud').classList.add('on');camPos=null;if(matchMedia('(pointer:fine)').matches){try{let p=canvas.requestPointerLock?.();p?.catch?.(()=>{})}catch(e){}}}
+function reset(){clearWanted();if(driving){driving.v=0;driving=null}player.x=-2.4;player.z=16.1;player.y=0;player.yaw=PI;cameraYaw=PI;camPos=null;player.velY=0;say('已回到起點')}
+const keys={};function keyAction(k){if(k==='e')use();if(k==='f')attack();if(k==='1')selectWeapon(1);if(k==='2')selectWeapon(2);if(k==='g')selectWeapon(equipped===1?2:1);if(k==='v'){cameraMode=(cameraMode+1)%3;camPos=null}if(k==='n'){nightTarget=1-nightTarget;$('weather').textContent=nightTarget?'☾':'☀'}if(k==='r')reset();if(k===' '&&!driving&&player.y<=.005)player.velY=5.1}
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['w','a','s','d',' ','arrowup','arrowdown','arrowleft','arrowright','shift','e','f','n','v','r','1','2','g'].includes(k))e.preventDefault();if(k==='escape'&&running){pause();return}if(!keys[k]&&running)keyAction(k);keys[k]=true});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+window.addEventListener('blur',()=>{Object.keys(keys).forEach(k=>keys[k]=false);resetJoy();lookPointer=null;mouseDown=false});
+function pause(){running=false;Object.keys(keys).forEach(k=>keys[k]=false);resetJoy();lookPointer=null;mouseDown=false;document.exitPointerLock?.();$('menu').classList.remove('hidden');$('hud').classList.remove('on');$('start').textContent=started?'繼續遊戲':'開始遊戲'}
+function start(){hudStatus();running=true;started=true;$('menu').classList.add('hidden');$('hud').classList.add('on');camPos=null;if(!mobile&&matchMedia('(pointer:fine)').matches){try{let p=canvas.requestPointerLock?.();p?.catch?.(()=>{})}catch(e){}}}
 $('start').onclick=start;$('pause').onclick=pause;$('weather').onclick=()=>keyAction('n');$('full').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.()};
-canvas.addEventListener('click',()=>{if(running&&matchMedia('(pointer:fine)').matches&&!document.pointerLockElement)try{canvas.requestPointerLock?.()?.catch?.(()=>{})}catch(e){}});
-let mouseDown=false;canvas.addEventListener('pointerdown',e=>{mouseDown=true;if(e.button===0&&document.pointerLockElement===canvas)punch();if(e.pointerType==='touch')canvas.setPointerCapture(e.pointerId)});window.addEventListener('pointerup',()=>mouseDown=false);
-window.addEventListener('pointermove',e=>{if(running&&(document.pointerLockElement===canvas||mouseDown)){cameraYaw-=e.movementX*.004;camPitch=clamp(camPitch+e.movementY*.003,.06,.9)}});
-document.querySelectorAll('[data-key]').forEach(el=>{el.addEventListener('pointerdown',e=>{e.preventDefault();keys[el.dataset.key]=true;el.setPointerCapture(e.pointerId)});let up=()=>keys[el.dataset.key]=false;el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});document.querySelectorAll('[data-act]').forEach(el=>el.addEventListener('pointerdown',e=>{e.preventDefault();keyAction(el.dataset.act)}));
+canvas.addEventListener('click',()=>{if(running&&!mobile&&matchMedia('(pointer:fine)').matches&&!document.pointerLockElement)try{canvas.requestPointerLock?.()?.catch?.(()=>{})}catch(e){}});
+let mouseDown=false,lookPointer=null,lookX=0,lookY=0;
+canvas.addEventListener('pointerdown',e=>{if(!running)return;if(mobile&&e.pointerType==='touch'){if(lookPointer!==null)return;e.preventDefault();lookPointer=e.pointerId;lookX=e.clientX;lookY=e.clientY;canvas.setPointerCapture?.(e.pointerId);return}mouseDown=true;if(e.button===0&&document.pointerLockElement===canvas)attack()});
+function endLook(e){if(e.pointerId===lookPointer)lookPointer=null;if(e.pointerType!=='touch')mouseDown=false}
+window.addEventListener('pointerup',endLook);window.addEventListener('pointercancel',endLook);canvas.addEventListener('lostpointercapture',endLook);
+window.addEventListener('pointermove',e=>{if(!running)return;if(mobile&&e.pointerType==='touch'){if(e.pointerId!==lookPointer)return;cameraYaw-=(e.clientX-lookX)*.006;camPitch=clamp(camPitch+(e.clientY-lookY)*.005,.06,.9);lookX=e.clientX;lookY=e.clientY;return}if(document.pointerLockElement===canvas||mouseDown){cameraYaw-=e.movementX*.004;camPitch=clamp(camPitch+e.movementY*.003,.06,.9)}});
+document.querySelectorAll('[data-key]').forEach(el=>{el.addEventListener('pointerdown',e=>{e.preventDefault();keys[el.dataset.key]=true;el.setPointerCapture(e.pointerId)});let up=()=>keys[el.dataset.key]=false;el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up)});document.querySelectorAll('[data-hold]').forEach(el=>{const k=el.dataset.hold;el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture?.(e.pointerId);keys[k]=true;keyAction(k)});for(let ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,()=>keys[k]=false)});document.querySelectorAll('[data-act]').forEach(el=>el.addEventListener('pointerdown',e=>{e.preventDefault();keyAction(el.dataset.act)}));
 function matMul(a,b){let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o}
 const norm=v=>{let d=Math.hypot(...v)||1;return v.map(x=>x/d)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
 function lookAt(eye,look){let z=norm(eye.map((p,i)=>p-look[i])),x=norm(cross([0,1,0],z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1])}
@@ -235,17 +387,20 @@ function perspective(f,asp,n,far){let t=1/Math.tan(f/2);return new Float32Array(
 const mapC=$('map').getContext('2d');
 function minimap(){let c=mapC,w=340,h=340,x=driving?.x??player.x,z=driving?.z??player.z,s=3.15;const X=v=>w/2+(v-x)*s,Z=v=>h/2+(v-z)*s;c.fillStyle='#525c4e';c.fillRect(0,0,w,h);c.fillStyle='#a39c83';for(let b of blocks)c.fillRect(X(b.x-b.w/2),Z(b.z-b.d/2),b.w*s,b.d*s);c.strokeStyle='#313c39';c.lineWidth=14*s;for(let r of roads){c.beginPath();c.moveTo(X(r),Z(-116));c.lineTo(X(r),Z(116));c.stroke();c.beginPath();c.moveTo(X(-116),Z(r));c.lineTo(X(116),Z(r));c.stroke()}c.lineWidth=1.7;c.strokeStyle='#6f7765';for(let r of roads){c.beginPath();c.moveTo(X(r),Z(-116));c.lineTo(X(r),Z(116));c.stroke();c.beginPath();c.moveTo(X(-116),Z(r));c.lineTo(X(116),Z(r));c.stroke()}
  for(let v of cars){c.fillStyle=v===driving?'#fff':v.type==='bike'?'#70cdf4':'#c3c9ad';let r=v.type==='bike'?5:2;c.fillRect(X(v.x)-r,Z(v.z)-r,r*2,r*2)}
+ for(let p of pickups){if(p.cool>0)continue;let px=clamp(X(p.x),10,w-10),pz=clamp(Z(p.z),10,h-10);c.fillStyle='#d4a1ff';c.beginPath();c.moveTo(px,pz-8);c.lineTo(px+8,pz);c.lineTo(px,pz+8);c.lineTo(px-8,pz);c.closePath();c.fill()}
+ for(let p of officers){c.fillStyle=Math.sin(time*9)>0?'#ff6673':'#68aaff';c.beginPath();c.arc(clamp(X(p.x),7,w-7),clamp(Z(p.z),7,h-7),6,0,TAU);c.fill()}
  let tx=clamp(X(target.x),12,w-12),tz=clamp(Z(target.z),12,h-12);c.fillStyle='#ffb761';c.beginPath();c.arc(tx,tz,11,0,TAU);c.fill();c.fillStyle='#1b2a24';c.beginPath();c.arc(tx,tz,3.5,0,TAU);c.fill();c.save();c.translate(w/2,h/2);c.rotate(-(driving?.yaw??player.yaw));c.fillStyle='#f1f6e8';c.strokeStyle='#1d2720';c.lineWidth=3;c.beginPath();c.moveTo(0,15);c.lineTo(-9,-8);c.lineTo(0,-3);c.lineTo(9,-8);c.closePath();c.stroke();c.fill();c.restore();c.strokeStyle='#ffffff33';c.lineWidth=1;c.strokeRect(1,1,w-2,h-2);}
 function update(dt){time+=dt;night=lerp(night,nightTarget,dt*2);if(!running)return;attackTimer=Math.max(0,attackTimer-dt);if(hitFx){hitFx.t-=dt;if(hitFx.t<=0)hitFx=null}
- let forward=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),side=(keys.d?1:0)-(keys.a?1:0);if(keys.arrowleft)cameraYaw+=dt*1.8;if(keys.arrowright)cameraYaw-=dt*1.8;
- if(driving){let c=driving;let bike=c.type==='bike';let accel=forward>0?(bike?12:9):forward<0?(bike?-4:-7):0;c.v+=accel*dt;c.v*=Math.pow(forward?(bike?.989:.985):.91,dt*60);if(keys[' '])c.v*=Math.pow(.65,dt*60);c.v=clamp(c.v,bike?-2.3:-5.5,bike?23:18);if(Math.abs(c.v)>.1)c.yaw-=side*dt*(bike?2.9:2.0)*Math.sign(c.v)*Math.min(1,Math.abs(c.v)/2.3);let dx=Math.sin(c.yaw)*c.v*dt,dz=Math.cos(c.yaw)*c.v*dt;let nx=c.x+dx,nz=c.z+dz;if(blocked(nx,nz,bike?.42:1.0)||cars.some(q=>q!==c&&Math.hypot(nx-q.x,nz-q.z)<(bike?(q.type==='bike'?.85:1.75):(q.type==='bike'?1.55:2.15)))){c.v*=-.25}else{c.x=nx;c.z=nz}if(side||forward)cameraYaw+=Math.atan2(Math.sin(c.yaw-cameraYaw),Math.cos(c.yaw-cameraYaw))*dt*4;player.x=c.x;player.z=c.z;$('speed').classList.add('show');$('speed').innerHTML=Math.round(Math.abs(c.v)*3.6)+' <span>KM/H · '+(bike?'機車':'汽車')+'</span>';
- }else{$('speed').classList.remove('show');let f=[Math.sin(cameraYaw),Math.cos(cameraYaw)],r=[-Math.cos(cameraYaw),Math.sin(cameraYaw)],mx=f[0]*forward+r[0]*side,mz=f[1]*forward+r[1]*side,mag=Math.hypot(mx,mz);if(mag>.01){let sp=keys.shift?6.2:3.5;mx=mx/mag*sp*dt;mz=mz/mag*sp*dt;movePos(player,mx,mz,.28);let yaw=Math.atan2(mx,mz);player.yaw+=Math.atan2(Math.sin(yaw-player.yaw),Math.cos(yaw-player.yaw))*Math.min(1,dt*15);player.step+=sp*dt*3.5}
+ let forward=clamp((keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0)-joy.y,-1,1),side=clamp((keys.d?1:0)-(keys.a?1:0)+joy.x,-1,1);if(keys.arrowleft)cameraYaw+=dt*1.8;if(keys.arrowright)cameraYaw-=dt*1.8;
+ if(driving){let c=driving;let bike=c.type==='bike';let accel=forward>0?(bike?12:9)*forward:forward<0?(bike?4:7)*forward:0;c.v+=accel*dt;c.v*=Math.pow(forward?(bike?.989:.985):.91,dt*60);if(keys[' '])c.v*=Math.pow(.65,dt*60);c.v=clamp(c.v,bike?-2.3:-5.5,bike?23:18);if(Math.abs(c.v)>.1)c.yaw-=side*dt*(bike?2.9:2.0)*Math.sign(c.v)*Math.min(1,Math.abs(c.v)/2.3);let dx=Math.sin(c.yaw)*c.v*dt,dz=Math.cos(c.yaw)*c.v*dt;let nx=c.x+dx,nz=c.z+dz;if(blocked(nx,nz,bike?.42:1.0)||cars.some(q=>q!==c&&Math.hypot(nx-q.x,nz-q.z)<(bike?(q.type==='bike'?.85:1.75):(q.type==='bike'?1.55:2.15)))){c.v*=-.25}else{c.x=nx;c.z=nz}if(side||forward)cameraYaw+=Math.atan2(Math.sin(c.yaw-cameraYaw),Math.cos(c.yaw-cameraYaw))*dt*4;player.x=c.x;player.z=c.z;$('speed').classList.add('show');$('speed').innerHTML=Math.round(Math.abs(c.v)*3.6)+' <span>KM/H · '+(bike?'機車':'汽車')+'</span>';
+ }else{$('speed').classList.remove('show');let f=[Math.sin(cameraYaw),Math.cos(cameraYaw)],r=[-Math.cos(cameraYaw),Math.sin(cameraYaw)],mx=f[0]*forward+r[0]*side,mz=f[1]*forward+r[1]*side,mag=Math.hypot(mx,mz);if(mag>.01){let sp=(keys.shift?6.2:3.5)*Math.min(1,mag);mx=mx/mag*sp*dt;mz=mz/mag*sp*dt;movePos(player,mx,mz,.28);let yaw=Math.atan2(mx,mz);player.yaw+=Math.atan2(Math.sin(yaw-player.yaw),Math.cos(yaw-player.yaw))*Math.min(1,dt*15);player.step+=sp*dt*3.5}
  player.y=Math.max(0,player.y+player.velY*dt);if(player.y>0)player.velY-=dt*13;else player.velY=0}
  for(let c of cars){if(!c.ai||c===driving)continue;let speed=4.6+Math.sin(c.x*.1+c.z*.1)*.65;let dx=Math.sin(c.yaw)*speed*dt,dz=Math.cos(c.yaw)*speed*dt;if(Math.hypot(c.x+dx-player.x,c.z+dz-player.z)>2.7&&!cars.some(o=>o!==c&&Math.hypot(c.x+dx-o.x,c.z+dz-o.z)<2.45)){c.x+=dx;c.z+=dz}if(c.x>110)c.x=-109;if(c.x< -110)c.x=109;if(c.z>110)c.z=-109;if(c.z< -110)c.z=109}
  for(let p of peds){
  if(p.stagger>0){p.stagger=Math.max(0,p.stagger-dt);continue}
  if(p.flee>0){p.flee=Math.max(0,p.flee-dt);let a=p.fleeYaw,dx=Math.sin(a)*3.8*dt,dz=Math.cos(a)*3.8*dt;let beforeX=p.x,beforeZ=p.z;movePos(p,dx,dz,.25);if(Math.hypot(p.x-beforeX,p.z-beforeZ)<.03)p.fleeYaw+=PI*.55;p.phase+=dt*12;continue}
  let delta=p.dir*p.speed*dt;if(p.vertical){let before=p.z;movePos(p,0,delta,.22);if(Math.abs(p.z)>103||Math.abs(p.z-before)<.001)p.dir*=-1}else{let before=p.x;movePos(p,delta,0,.22);if(Math.abs(p.x)>103||Math.abs(p.x-before)<.001)p.dir*=-1}p.phase+=dt*5.5}
+ updateCrime(dt);
  missionUpdate();
  if(notetime>0){notetime-=dt;if(notetime<=0)$('note').classList.remove('show')}
  let hint=$('hint');if(driving){hint.textContent='E  下車';hint.classList.toggle('show',Math.abs(driving.v)<2.5)}else if(nearCar()){hint.textContent=nearCar().type==='bike'?'E  騎機車':'E  上車';hint.classList.add('show')}else hint.classList.remove('show');
@@ -283,7 +438,10 @@ function render(now){let dt=Math.min(soft?.18:.065,(now-last)/1000);last=now;upd
  if(!camPos)camPos=desired.slice();else camPos=camPos.map((v,i)=>lerp(v,desired[i],Math.min(1,dt*9)));let fog=[lerp(.69,.105,night),lerp(.77,.155,night),lerp(.77,.24,night)];gl.clearColor(...fog,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3fv(U.uCam,camPos);gl.uniform3fv(U.uFog,fog);gl.uniform1f(U.uNight,night);gl.uniformMatrix4fv(U.uVP,false,matMul(perspective(PI/3.0,w/h,.12,180),lookAt(camPos,center)));if(soft)swStart(camPos,center,w,h,fog);city.draw();
  for(let c of cars){if(Math.hypot(c.x-player.x,c.z-player.z)>125&&started)continue;if(c.type==='bike'){let y=ground(c.x,c.z)+.03;scooterShadow.draw(c.x,y+.014,c.z,c.yaw);scooterShell.draw(c.x,y,c.z,c.yaw,c.col);scooterTrim.draw(c.x,y,c.z,c.yaw);if(driving===c){let px=c.x-Math.sin(c.yaw)*.25,pz=c.z-Math.cos(c.yaw)*.25;playerModel.body.draw(px,y+.15,pz,c.yaw);seatedLegs.draw(c.x,y,c.z,c.yaw);seatedArms.draw(px,y+.03,pz,c.yaw)}}else{carShadow.draw(c.x,ground(c.x,c.z)+.045,c.z,c.yaw);carBody.draw(c.x,ground(c.x,c.z)+.03,c.z,c.yaw,c.col);carTrim.draw(c.x,ground(c.x,c.z)+.03,c.z,c.yaw)}}
  for(let p of peds){if(started&&Math.hypot(p.x-player.x,p.z-player.z)>100)continue;let yaw=p.flee>0?p.fleeYaw:p.vertical?(p.dir===1?0:PI):(p.dir===1?PI/2:-PI/2);personShadow.draw(p.x,ground(p.x,p.z)+.02,p.z,yaw);drawHuman(p.model,p.x,ground(p.x,p.z)-(p.stagger>0?.13:0),p.z,yaw,p.phase,!(p.stagger>0));if(p.stagger>0)diamond.draw(p.x,ground(p.x,p.z)+2.2,p.z,time*5,[1,.9,.6])}
- if(!driving)personShadow.draw(player.x,ground(player.x,player.z)+.02,player.z,player.yaw);if(!driving)drawHuman(playerModel,player.x,ground(player.x,player.z)+player.y,player.z,player.yaw,player.step,!!(keys.w||keys.s||keys.a||keys.d||keys.arrowup||keys.arrowdown),attackTimer>0);
+ if(!driving)personShadow.draw(player.x,ground(player.x,player.z)+.02,player.z,player.yaw);if(!driving)drawHuman(playerModel,player.x,ground(player.x,player.z)+player.y,player.z,player.yaw,player.step,!!(keys.w||keys.s||keys.a||keys.d||keys.arrowup||keys.arrowdown||Math.hypot(joy.x,joy.y)>.12),attackTimer>0||equipped===2);
+ for(let p of officers){let y=ground(p.x,p.z);personShadow.draw(p.x,y+.02,p.z,p.yaw);drawHuman(officerModel,p.x,y,p.z,p.yaw,p.phase,true);cap.draw(p.x,y,p.z,p.yaw)}
+ for(let p of pickups){if(p.cool>0)continue;let y=ground(p.x,p.z);pickupRing.draw(p.x,y+.04,p.z,time);prop.draw(p.x,y+.75+Math.sin(time*3)*.13,p.z,time*1.7)}
+ if(!driving&&equipped===2){let a=player.yaw,x=player.x+Math.cos(a)*.29+Math.sin(a)*.65,z=player.z-Math.sin(a)*.29+Math.cos(a)*.65,y=ground(player.x,player.z)+player.y+1.34;prop.draw(x,y,z,a);if(flash>0)diamond.draw(x+Math.sin(a)*.42,y,z+Math.cos(a)*.42,time*7,[1,1,.65])}
  if(hitFx)diamond.draw(hitFx.x,1.7+(1-hitFx.t)*.5,hitFx.z,time*7,[1,.8,.5]);
  markMesh.draw(target.x,ground(target.x,target.z)+.025,target.z,time*.6);diamond.draw(target.x,1.52+Math.sin(time*3)*.18,target.z,time*1.7);
  if(soft)swEnd();if(running&&mapFrame++%3===0)minimap();requestAnimationFrame(render)}
