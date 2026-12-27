@@ -760,12 +760,12 @@ scooterShell.upload();scooterTrim.upload();scooterShadow.upload();const vehicleD
 const punchArm=new Mesh();punchArm.box(0,0,.16,.15,.17,.31,white,'#355d65');punchArm.box(0,0,.43,.13,.13,.28,white,'#bd946e');punchArm.box(0,0,.59,.15,.16,.15,white,'#bd946e');punchArm.upload();
 const seatedLegs=new Mesh();for(let side of [-1,1]){seatedLegs.box(side*.20,.69,.07,.17,.2,.49,white,'#3d4542');seatedLegs.box(side*.22,.46,.28,.16,.41,.17,white,'#3d4542');seatedLegs.box(side*.22,.28,.34,.18,.12,.30,white,'#303a39')}seatedLegs.upload();
 const seatedArms=new Mesh();for(let side of [-1,1]){seatedArms.box(side*.30,1.38,.16,.15,.19,.39,white,'#355d65');seatedArms.box(side*.30,1.29,.43,.13,.14,.36,white,'#bd946e')}seatedArms.upload();
-function makeHuman(shirt='#365d70',pants='#343f43',skin='#b98b69'){let body=new Mesh(),leg=new Mesh(),arm=new Mesh();body.box(0,1.13,0,.48,.62,.27,white,shirt);body.box(0,1.44,0,.16,.12,.15,white,skin);body.ellipsoid(0,1.67,0,.145,.204,.133,white,skin);body.ellipsoid(0,1.76,-.028,.15,.148,.136,white,'#2f2925');body.box(0,1.69,.123,.19,.045,.018,white,'#9e775c');body.box(0,.79,0,.39,.16,.26,white,pants);body.box(0,1.12,-.15,.32,.35,.035,white,'#364340');leg.box(0,-.21,0,.173,.46,.19,white,pants);leg.box(0,-.46,.05,.18,.13,.29,white,'#303a39');arm.box(0,-.18,0,.16,.29,.17,white,shirt);arm.box(0,-.42,.01,.125,.24,.13,white,skin);// A non-graphic fallen pose using the same clothing and colors.
+function makeHuman(shirt='#365d70',pants='#343f43',skin='#b98b69',hairCfg={}){let body=new Mesh(),leg=new Mesh(),arm=new Mesh();body.box(0,1.13,0,.48,.62,.27,white,shirt);body.box(0,1.44,0,.16,.12,.15,white,skin);body.ellipsoid(0,1.67,0,.145,.204,.133,white,skin);buildHair(body,hairCfg,0);body.box(0,1.69,.123,.19,.045,.018,white,'#9e775c');body.box(0,.79,0,.39,.16,.26,white,pants);body.box(0,1.12,-.15,.32,.35,.035,white,'#364340');leg.box(0,-.21,0,.173,.46,.19,white,pants);leg.box(0,-.46,.05,.18,.13,.29,white,'#303a39');arm.box(0,-.18,0,.16,.29,.17,white,shirt);arm.box(0,-.42,.01,.125,.24,.13,white,skin);// A non-graphic fallen pose using the same clothing and colors.
  let fallen=new Mesh();
  fallen.ellipsoid(0,.18,.22,.24,.14,.34,white,shirt);
  fallen.box(0,.14,-.13,.38,.20,.24,white,pants);
  fallen.ellipsoid(0,.19,.71,.145,.14,.16,white,skin);
- fallen.ellipsoid(0,.25,.76,.145,.085,.12,white,'#2f2925');
+ fallen.ellipsoid(0,.27,.79,.159,.105,.145,white,hairCfg.hair||'#2f2925');
  for(let k of [-1,1]){
   fallen.box(k*.115,.13,-.48,.17,.17,.55,white,pants);
   fallen.box(k*.115,.14,-.79,.18,.19,.25,white,'#303a39');
@@ -791,7 +791,7 @@ const characterConfigs=[
  {name:'街頭旅人',desc:'深藍外套・經典短髮',jacket:'#355d65',denim:'#344653',skin:'#bd946e',hair:'#292624',style:'classic'},
  {name:'小晴',desc:'齊瀏海・短鮑伯頭・透明框眼鏡',jacket:'#b8a8c8',denim:'#454851',skin:'#c79573',hair:'#352923',style:'bob'},
  {name:'阿風',desc:'自然短髮・橄欖綠上衣',jacket:'#73804b',denim:'#414c49',skin:'#bd906f',hair:'#282725',style:'short'},
- {name:'阿哲',desc:'橘色外套・棒球帽',jacket:'#b76139',denim:'#4a4f59',skin:'#a77e5c',hair:'#33302a',style:'cap'},
+ {name:'阿哲',desc:'橘色外套・棒球帽與微捲短髮',jacket:'#b76139',denim:'#4a4f59',skin:'#a77e5c',hair:'#33302a',style:'cap'},
  {name:'小夏',desc:'紅棕外套・長髮馬尾',jacket:'#8f4a4a',denim:'#394a63',skin:'#d4a589',hair:'#4b3028',style:'pony'}
 ];
 // V27 — original, rounded character meshes, independent from city generation.
@@ -807,6 +807,66 @@ function personOval(m,x,y,z,rx,ry,rz,col,q=10){
 function personLine(m,a,b,r,col){
  let d=b.map((v,i)=>v-a[i]),l=Math.hypot(...d);if(l<.0001)return;let n=d.map(v=>v/l),u=Math.abs(n[1])>.9?[1,0,0]:[n[2],0,-n[0]],ul=Math.hypot(...u);u=u.map(x=>x/ul);let v=[n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]];
  for(let j=0;j<8;j++){let p=j*TAU/8,q=(j+1)*TAU/8,f=(t)=>u.map((x,i)=>(x*Math.cos(t)+v[i]*Math.sin(t))),p1=f(p),p2=f(q),at=(c,h)=>c.map((x,i)=>x+h[i]*r);m.quad(at(a,p1),at(a,p2),at(b,p2),at(b,p1),f((p+q)/2),white,col)}
+}
+// V28: scalp-following hair volumes, independent of the gameplay RNG.
+// Each outer profile is deliberately larger than the head at the same height.
+// The cap is a continuous shell (front hairline -> crown -> nape), not overlapping scalp spheres.
+const hairOuterProfile=[
+ [1.27,.115,.091,-.09],[1.39,.148,.121,-.055],[1.49,.162,.139,-.027],
+ [1.53,.166,.144,-.014],[1.58,.171,.151,-.008],[1.65,.174,.154,-.004],
+ [1.72,.173,.154,-.004],[1.79,.162,.147,-.010],[1.84,.137,.132,-.013],
+ [1.872,.106,.104,-.015],[1.90,.072,.071,-.015],[1.935,.001,.001,-.015]
+];
+function hairProfile(y){let i=1;while(i<hairOuterProfile.length-1&&hairOuterProfile[i][0]<y)i++;let a=hairOuterProfile[i-1],b=hairOuterProfile[i],t=clamp((y-a[0])/(b[0]-a[0]),0,1);return a.slice(1).map((v,k)=>lerp(v,b[k+1],t))}
+function hairStyleLine(style,a){
+ let z=Math.sin(a),x=Math.cos(a),f=clamp((z+.02)/.87,0,1);f=f*f*(3-2*f);
+ let [back,front]=({classic:[1.585,1.793],short:[1.61,1.766],bob:[1.505,1.758],cap:[1.60,1.77],pony:[1.575,1.80],long:[1.31,1.788],middle:[1.54,1.766],curl:[1.57,1.758]})[style]||[1.60,1.78];
+ let y=lerp(back,front,f);
+ if(style==='classic')y+=.023*x*f;
+ if(style==='middle')y+=.035*Math.pow(Math.max(0,1-Math.abs(x)*3.3),2)*f;
+ if(style==='short'||style==='curl'||style==='cap')y+=.012*Math.sin(a*7+.4)*f;
+ if(style==='bob')y+=.005*Math.cos(a*9);
+ return y
+}
+function buildHair(m,cfg,detail=1){
+ let style=cfg.style||'classic',hair=cfg.hair||'#302924',co=hex(hair),sides=detail===2?48:detail===1?30:18,rows=detail===2?18:detail===1?13:9;
+ let top=style==='cap'?1.909:style==='curl'?1.955:1.935;
+ const tint=v=>co.map(c=>clamp(c*v+.006,0,1));
+ function point(a,t){
+  let y=lerp(hairStyleLine(style,a),top,t),p=hairProfile(Math.min(y,1.935));
+  // Ridges follow the sweep from the forehead to the crown.
+  let fade=Math.sin(PI*clamp(t,0,1))*.78+.22*(1-t),strands=style==='curl'?Math.sin(a*11+t*9)*.006:Math.sin(a*(style==='bob'?18:15)+t*(style==='classic'?-5:4))*.0035;
+  let lift=style==='curl'? .012:style==='short'?.006:0,extra=(lift+strands)*fade;
+  if(t===1)return[0,top,-.015];
+  let ratio=y>1.935?Math.max(0,(top-y)/(top-1.935)):1;
+  return[(p[0]+extra)*Math.cos(a)*ratio,y,p[2]+(p[1]+extra)*Math.sin(a)*ratio]
+ }
+ function normal(a,t){let u=point(a+.001,t),v=point(a-.001,t),p=point(a,Math.min(.9999,t+.001)),q=point(a,Math.max(0,t-.001)),A=p.map((x,i)=>x-q[i]),B=u.map((x,i)=>x-v[i]),n=[A[1]*B[2]-A[2]*B[1],A[2]*B[0]-A[0]*B[2],A[0]*B[1]-A[1]*B[0]],l=Math.hypot(...n);return l>1e-9?n.map(v=>v/l):[0,1,0]}
+ const uv=[((white%16)*T+64)/atlas.width,(Math.floor(white/16)*T+64)/atlas.height];
+ for(let i=0;i<rows;i++)for(let j=0;j<sides;j++){
+  let a=j*TAU/sides,b=(j+1)*TAU/sides,t=i/rows,u=(i+1)/rows,ps=[point(a,t),point(a,u),point(b,u),point(b,t)],ns=[normal(a,t),normal(a,Math.min(.999,u)),normal(b,Math.min(.999,u)),normal(b,t)];
+  let color=tint(.86+.20*Math.pow(.5+.5*Math.sin((j+.5)*2.32+i*.26),2)+.13*Math.sin(a*3+t*2)**2);
+  if(soft){let n=ns.reduce((p,v)=>p.map((x,k)=>x+v[k]/4),[0,0,0]);m.face(ps,n,white,color)}else for(let k of [0,1,2,0,2,3])m.vert(ps[k],ns[k],uv,color);
+ }
+ let small=detail===2?10:detail===1?8:6,oval=(...a)=>personOval(m,...a);
+ // Separate tuft volumes on the shell; no skin-colored holes or disconnected strands.
+ if(style==='bob'){
+  for(let j=0;j<5;j++){let x=-.104+j*.052;oval(x,1.777+.010*Math.abs(j-2),.115,.034,.041,.035,tint(.94+j%2*.13),small)}
+ }else if(style==='pony'){
+  oval(0,1.678,-.166,.081,.087,.073,tint(.89),small);oval(0,1.59,-.183,.073,.055,.070,'#59464d',small);
+  oval(0,1.465,-.201,.066,.150,.078,tint(.98),small);oval(0,1.345,-.185,.043,.078,.049,tint(.90),small);
+ }else if(style==='long'){
+  for(let s of [-1,1]){oval(s*.123,1.49,-.07,.047,.19,.087,tint(.94),small);oval(s*.118,1.35,-.092,.041,.095,.075,tint(.88),small)}
+ }else if(style==='middle'){
+  for(let s of [-1,1]){oval(s*.074,1.823,.093,.078,.062,.069,tint(1.12),small);oval(s*.132,1.76,.046,.040,.081,.085,tint(.98),small)}
+ }else if(style==='curl'||style==='cap'){
+  let count=style==='cap'?5:detail===0?7:13;
+  for(let j=0;j<count;j++){let a=style==='cap'?.54+j*.51:j*TAU/count;oval(Math.cos(a)*.113,style==='cap'?1.795:1.856+Math.sin(j*3)*.014,Math.sin(a)*.109-.010,.040,.043,.043,tint(.86+(j%4)*.08),small)}
+ }else if(style==='short'){
+  for(let j=0;j<6;j++)oval(-.105+j*.041,1.833+Math.sin(j*2)*.012,.076,.036,.053,.064,tint(.90+j%3*.10),small);
+ }else{
+  for(let j=0;j<4;j++)oval(-.075+j*.052,1.847+.007*j,.059,.046,.046,.098,tint(.91+j*.06),small);
+ }
 }
 function makeDetailedPerson(cfg,hero=false,police=false){
  let body=new Mesh(),leg=new Mesh(),arm=new Mesh(),skin=cfg.skin,jacket=cfg.jacket,denim=cfg.denim,hair=cfg.hair,q=hero?22:14,small=hero?12:8,shoe=police?'#20252c':'#dedbd1',oval=(...a)=>personOval(...a);
@@ -838,6 +898,8 @@ function makeDetailedPerson(cfg,hero=false,police=false){
  }
  oval(body,0,1.666,.133,.022,.043,.023,skin,small);oval(body,0,1.639,.148,.028,.018,.018,skin,small);
  personLine(body,[-.030,1.578,.117],[0,1.574,.126],.007,'#865d50');personLine(body,[0,1.574,.126],[.030,1.578,.117],.007,'#865d50');
+ // Police retain their original V27 helmet/cap fit; civilians use the V28 shell.
+ if(!police){buildHair(body,cfg,hero?2:1)}else{
  // Hair cap with tapered hairline; original styles retain each character identity.
  let hairRows=hero?9:6,hn=hero?26:16;
  for(let i=0;i<hairRows;i++)for(let j=0;j<hn;j++){
@@ -848,6 +910,7 @@ function makeDetailedPerson(cfg,hero=false,police=false){
  if(cfg.style==='bob'){for(let s of [-1,1])oval(body,s*.133,1.635,-.026,.043,.148,.108,hair,small);for(let i=0;i<6;i++)oval(body,-.10+i*.04,1.765,.108,.027,.046,.031,hair,small)}
  if(cfg.style==='pony'){oval(body,0,1.66,-.145,.071,.124,.071,hair,small);oval(body,0,1.51,-.18,.059,.114,.059,hair,small)}
  if(cfg.style==='short'||cfg.style==='classic')for(let i=0;i<5;i++)oval(body,-.085+i*.039,1.823+(i%3)*.009,.050,.030,.035,.071,hair,small);
+ }
  if(cfg.style==='cap'||police){
   let helmet=police&&cfg.style==='helmet',c=helmet?'#e2e5e7':police?'#172638':'#a76b43';
   oval(body,0,1.827,-.006,.161,helmet?.15:.096,.153,c,q);
@@ -870,7 +933,7 @@ function makeDetailedPerson(cfg,hero=false,police=false){
  for(let s of [-1,1]){oval(rideLeg,s*.20,.68,.07,.087,.10,.25,denim,small);oval(rideLeg,s*.22,.47,.28,.086,.22,.090,denim,small);oval(rideLeg,s*.22,.28,.35,.088,.07,.14,shoe,small);oval(rideArm,s*.29,1.36,.16,.077,.082,.20,jacket,small);oval(rideArm,s*.27,1.28,.42,.06,.071,.16,jacket,small);oval(rideArm,s*.27,1.28,.59,.053,.05,.070,skin,small)}
  let model={detailed:true,gait,punch,rideLeg:rideLeg.upload(),rideArm:rideArm.upload(),collapse:[],arrest:[]};
  if(hero){model.raw=[body,leg,arm].map(m=>({data:m.data.slice(),faces:m.faces.slice()}))}
- if(!hero&&!police){model.lod=makeHuman(jacket,denim,skin);model.fallen=model.lod.fallen}
+ if(!hero&&!police){model.lod=makeHuman(jacket,denim,skin,cfg);model.fallen=model.lod.fallen}
  if(police){
   let ready=new Mesh(),capture=new Mesh();
   for(let s of [-1,1]){
@@ -895,7 +958,16 @@ try{let v=Number(localStorage.getItem('chiayi-character'));if(Number.isInteger(v
 const heroCache=Array(5);let playerModel=heroCache[selectedCharacter]=makeHero(characterConfigs[selectedCharacter]);
 function selectCharacter(i){if(!Number.isInteger(i)||i<0||i>4||running)return;selectedCharacter=i;playerModel=heroCache[i]||(heroCache[i]=makeHero(characterConfigs[i]));try{localStorage.setItem('chiayi-character',String(i))}catch(e){}updateCharacterUI()}
 function updateCharacterUI(){const q=characterConfigs[selectedCharacter];$('charInfo').textContent=q.name+' — '+q.desc;for(let el of document.querySelectorAll('[data-character]'))el.setAttribute('aria-pressed',String(Number(el.dataset.character)===selectedCharacter))}
-const peopleModels=[makeCivilian('#c36b4e','#444a49','#bf9375',{mask:true}),makeCivilian('#272b32','#53574c','#c99b79',{glasses:true}),makeCivilian('#426e54','#424852','#ae8060',{style:'cap'}),makeCivilian('#a7b9ba','#3a444b','#d2a47e',{style:'pony'})];
+const peopleModels=[
+makeCivilian('#c36b4e','#444a49','#bf9375',{mask:true,style:'short',hair:'#292421'}),
+makeCivilian('#272b32','#53574c','#c99b79',{glasses:true,style:'middle',hair:'#282422'}),
+makeCivilian('#426e54','#424852','#ae8060',{style:'classic',hair:'#322c27'}),
+makeCivilian('#a7b9ba','#3a444b','#d2a47e',{style:'pony',hair:'#392a24'}),
+makeCivilian('#7e596f','#43434b','#cb9c7c',{style:'long',hair:'#332720'}),
+makeCivilian('#d0b69b','#555a62','#b78764',{style:'curl',hair:'#3a2d25'}),
+makeCivilian('#536d88','#41494c','#c89b76',{style:'bob',hair:'#382a26',mask:true}),
+makeCivilian('#82755c','#3f4a55','#ba906d',{style:'cap',hair:'#2e2825'})
+];
 $('characterChoices').innerHTML=characterConfigs.map((q,i)=>'<button class="char-btn" type="button" data-character="'+i+'" aria-pressed="'+(i===selectedCharacter)+'"><i style="--swatch:'+q.jacket+'"></i>'+q.name+'</button>').join('');
 document.querySelectorAll('[data-character]').forEach(el=>el.addEventListener('click',()=>selectCharacter(Number(el.dataset.character))));updateCharacterUI();
 const officerModels=['cap','helmet'].map(style=>makeDetailedPerson({jacket:'#25364e',denim:'#273243',skin:'#bd9276',hair:'#292826',style},false,true));
@@ -1923,7 +1995,7 @@ function buildSchoolCampus(){
  for(let i=0;i<12;i++)schoolStudents.push({kind:'exercise',x:-7+(i%4)*2.1,z:5+Math.floor(i/4)*2.3,yaw:0,phase:0,i});
  for(let i=0;i<4;i++)schoolStudents.push({kind:'read',x:11.6+(i%2)*3.4,z:-13.5-Math.floor(i/2)*1.4,yaw:PI,phase:i,i});
 }
-function studentModel(i,pose){let m=new Mesh(),skin=['#d6a078','#e7bc96','#bd896a'][i%3],shirt='#f4f1e9',pants='#287c51';m.ellipsoid(0,1.27,0,.19,.22,.17,white,skin);m.ellipsoid(0,1.40,-.035,.20,.13,.175,white,'#302d29');m.box(0,1.22,.155,.24,.09,.055,white,'#df8849');for(let x of [-.075,.075])m.box(x,1.31,.16,.035,.027,.025,white,'#282622');m.box(0,.90,0,.36,.41,.22,white,shirt);m.ellipsoid(0,.96,.124,.095,.072,.021,white,'#80b87f');m.ellipsoid(.035,.92,.143,.04,.04,.012,white,'#e5a95b');if(i%3===1&&pose<3)m.box(0,.92,-.17,.30,.35,.17,white,'#c47853');for(let s of [-1,1]){let z=pose===1?s*.13:pose===2?-s*.13:0;m.box(s*.105,.36,z,.17,.54,.20,white,pants);m.box(s*.105,.09,z+.045,.19,.13,.31,white,'#e3e6e3');
+function studentModel(i,pose){let m=new Mesh(),skin=['#d6a078','#e7bc96','#bd896a'][i%3],shirt='#f4f1e9',pants='#287c51';m.ellipsoid(0,1.27,0,.19,.22,.17,white,skin);m.ellipsoid(0,1.425,-.021,.218,.132,.193,white,'#302d29');m.ellipsoid(0,1.352,-.104,.207,.162,.111,white,'#302d29');if(i%3===1){for(let k of [-1,1])m.ellipsoid(k*.17,1.28,-.04,.064,.18,.105,white,'#302d29');for(let j=0;j<4;j++)m.ellipsoid(-.105+j*.07,1.39,.146,.049,.06,.043,white,'#302d29')}else if(i%3===2){m.ellipsoid(0,1.23,-.20,.08,.16,.085,white,'#302d29')}else{for(let j=0;j<4;j++)m.ellipsoid(-.11+j*.07,1.437,.114,.047,.063,.079,white,'#302d29')}m.box(0,1.22,.155,.24,.09,.055,white,'#df8849');for(let x of [-.075,.075])m.box(x,1.31,.16,.035,.027,.025,white,'#282622');m.box(0,.90,0,.36,.41,.22,white,shirt);m.ellipsoid(0,.96,.124,.095,.072,.021,white,'#80b87f');m.ellipsoid(.035,.92,.143,.04,.04,.012,white,'#e5a95b');if(i%3===1&&pose<3)m.box(0,.92,-.17,.30,.35,.17,white,'#c47853');for(let s of [-1,1]){let z=pose===1?s*.13:pose===2?-s*.13:0;m.box(s*.105,.36,z,.17,.54,.20,white,pants);m.box(s*.105,.09,z+.045,.19,.13,.31,white,'#e3e6e3');
  if(pose===3){m.box(s*.36,1.08,0,.29,.13,.15,white,shirt);m.ellipsoid(s*.53,1.08,0,.075,.07,.07,white,skin)}else{m.box(s*.245,.90,-z*.52,.13,.29,.15,white,shirt);m.ellipsoid(s*.25,.72,-z*.65,.07,.09,.07,white,skin)}
  }return m.upload()}
 function ensureSchool(){if(!schoolCampusMesh){buildSchoolCampus();for(let i=0;i<3;i++)schoolModels.push([0,1,2,3].map(p=>studentModel(i,p)));}}
