@@ -66,6 +66,23 @@
 #outcomeText.show{opacity:1;transform:translateY(0)}
 #outcomeTitle{font-size:clamp(40px,8vw,96px);font-weight:950;letter-spacing:.14em;margin:0 0 8px}
 #outcomeSub{font-size:clamp(12px,2vw,17px);letter-spacing:.08em;color:#e1dace}
+/* V29 — Chiayi Rush's original death cinematic. Only death uses this treatment. */
+#world.death-view{filter:grayscale(1) contrast(1.16) brightness(.86);transition:filter .72s ease-out}
+#hud.death-hidden{visibility:hidden}
+#world.death-view ~ #impactTint{visibility:hidden}
+#outcome.death-mode{isolation:isolate}
+#outcome.death-mode::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 25%,#0003 60%,#000c 100%);animation:deathVignette .72s ease-out both}
+@keyframes deathVignette{from{opacity:0}to{opacity:1}}
+#outcome.death-mode #outcomeShade{background:#090b0e;z-index:1}
+#outcome.death-mode #outcomeText{z-index:2;width:min(86vw,660px);padding:clamp(17px,4vw,33px) 16px;position:relative;background:linear-gradient(100deg,#18191bd9,#100f12f2 50%,#18191bd9);border-top:1px solid #e14747aa;border-bottom:1px solid #ffffff24;box-shadow:0 12px 55px #0006;transform:scale(.97) translateY(8px);transition:opacity .52s ease,transform .52s ease}
+#outcome.death-mode #outcomeText::before,#outcome.death-mode #outcomeText::after{content:"";position:absolute;top:0;height:3px;width:clamp(28px,9%,64px);background:#e64949}
+#outcome.death-mode #outcomeText::before{left:0}
+#outcome.death-mode #outcomeText::after{right:0}
+#outcome.death-mode #outcomeText.show{opacity:1;transform:scale(1) translateY(0)}
+#outcome.death-mode #outcomeTitle{color:#ff5353;font-size:clamp(34px,7vw,76px);letter-spacing:.12em;line-height:1.18;font-weight:950;text-shadow:0 3px 0 #671919,0 0 24px #e72d2d44;margin:0 0 11px}
+#outcome.death-mode #outcomeSub{color:#d7d7d9;letter-spacing:.12em;font-size:clamp(11px,2vw,15px)}
+#outcome.death-mode.death-ending #outcomeText{opacity:0;transform:scale(.99) translateY(-4px)}
+@media(prefers-reduced-motion:reduce){#world.death-view,#outcome.death-mode #outcomeText{transition:none}#outcome.death-mode::before{animation:none}}
 #respawnCurtain{position:fixed;inset:0;background:#10171b;z-index:19;opacity:0;pointer-events:none}
 #impactTint{position:fixed;inset:0;z-index:5;box-shadow:inset 0 0 90px 12px #b94b3c;opacity:0;pointer-events:none}
 #hud.map-expanded .map-wrap{position:absolute;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(78vw,68vh,550px);z-index:12;padding:10px;border:2px solid #ddd4c59c;box-shadow:0 12px 90px #000b}
@@ -1241,18 +1258,20 @@ function beginOutcome(kind,cause=null){
  cinematic={kind,cause,t:0,fine,yaw:player.yaw,cops:kind==='arrest'?nearest.slice(0,2):[]};
  Object.keys(keys).forEach(k=>keys[k]=false);resetJoy();lookPointer=null;mouseDown=false;
  $('outcome').classList.add('on');$('outcomeText').classList.remove('show');
- $('outcomeTitle').textContent=kind==='arrest'?'遭到逮捕':cause==='water'?'落水 · 角色死亡':'角色死亡';
- $('outcomeSub').textContent=kind==='arrest'?'罰款 NT$ '+fine+' · 即將返回長竹派出所':'正在重生 · 即將返回初始點';
+ const isDeath=kind==='death';$('outcome').classList.toggle('death-mode',isDeath);$('outcome').classList.remove('death-ending');canvas.classList.toggle('death-view',isDeath);$('hud').classList.toggle('death-hidden',isDeath);
+ $('outcomeTitle').textContent=kind==='arrest'?'遭到逮捕':'角色死亡';
+ $('outcomeSub').textContent=kind==='arrest'?'罰款 NT$ '+fine+' · 即將返回長竹派出所':(cause==='water'?'落水 · 即將返回初始點':'即將返回初始點');
  $('outcomeShade').style&&($('outcomeShade').style.opacity='0');
  $('hint').classList.remove('show');$('note').classList.remove('show');$('dialogue').classList.remove('show');$('speed').classList.remove('show');
 }
 function updateOutcome(dt){
  const q=cinematic;q.t+=dt;
  if(q.kind==='arrest')for(let i=0;i<q.cops.length;i++){let p=q.cops[i],a=q.yaw+(i?1:-1)*PI/2,tx=player.x+Math.sin(a)*.95,tz=player.z+Math.cos(a)*.95;p.x=lerp(p.x,tx,Math.min(1,dt*3));p.z=lerp(p.z,tz,Math.min(1,dt*3));p.yaw=Math.atan2(player.x-p.x,player.z-p.z);p.phase+=dt*4}
- if(q.t>1.25)$('outcomeText').classList.add('show');
- if($('outcomeShade').style)$('outcomeShade').style.opacity=String(clamp((q.t-2.1)/1.2,0,.94));
+ if(q.t>(q.kind==='death'?.88:1.25))$('outcomeText').classList.add('show');
+ if(q.kind==='death'&&q.t>=3.32)$('outcome').classList.add('death-ending');
+ if($('outcomeShade').style)$('outcomeShade').style.opacity=String(q.kind==='death'?clamp((q.t-3.15)/.88,0,.98):clamp((q.t-2.1)/1.2,0,.94));
  if(q.t>=4.1){
-  if(q.fine)earn(-q.fine);cinematic=null;reset(q.kind==='arrest'?'station':'spawn');respawnFade=.9;if($('respawnCurtain').style)$('respawnCurtain').style.opacity='.95';$('outcome').classList.remove('on');$('outcomeText').classList.remove('show');
+  if(q.fine)earn(-q.fine);cinematic=null;reset(q.kind==='arrest'?'station':'spawn');respawnFade=.9;if($('respawnCurtain').style)$('respawnCurtain').style.opacity='.95';$('outcome').classList.remove('on','death-mode','death-ending');$('outcomeText').classList.remove('show');canvas.classList.remove('death-view');$('hud').classList.remove('death-hidden');
   Object.keys(keys).forEach(k=>keys[k]=false);resetJoy();say(q.kind==='arrest'?'已獲釋 · 長竹派出所 · 扣除 NT$'+q.fine:'重生完成 · 返回初始點 · 體力已恢復');
  }
 }
